@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart - Medical Services</title>
+    <link rel="stylesheet" href="..\CSS\cart_checkout.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">💙 Medical Services</div>
+        <div class="nav-main-links">
+          <a href="Home.html">Home</a>
+          <a href="Products.html">Products</a>
+          <span class="divider">|</span>
+          <a href="cart.html" class="active">Cart</a>
+        </div>
+        <div class="search-bar">
+          <input type="text" placeholder="Search" />
+          <button>🔍</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="breadcrumb-bar">
+      <div class="nav-container">
+        <a href="Home.html">🏠 Home</a>
+        <span>›</span>
+        <a href="Products.html">Products</a>
+        <span>›</span>
+        <a href="cart.html">Cart</a>
+      </div>
+    </div>
+
+    <div class="container">
+      <section id="cart-page" class="content-section">
+        <h1 class="title">Shopping Cart</h1>
+        <div class="white-card">
+          <div id="cart-items-list"></div>
+
+          <div class="total-section">
+            <span class="total-label">Total: </span>
+            <span id="grand-total">$0.00</span>
+          </div>
+          <div style="text-align: center">
+            <a
+              href="checkout.html"
+              class="btn-checkout-main"
+              style="text-decoration: none; display: inline-block"
+              >Proceed to Checkout</a
+            >
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="../JavaScript/cart_checkout.js"></script>
+  </body>
+</html>

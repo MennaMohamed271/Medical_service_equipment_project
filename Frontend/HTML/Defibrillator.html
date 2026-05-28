@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Defibrillator - Product Details</title>
+  <link rel="stylesheet" href="..\CSS\home.css" />
+  <link rel="stylesheet" href="..\CSS\Products.css" />
+</head>
+
+<body>
+  <header>
+    <div class="container nav-container">
+      <div class="logo">
+        <span class="icon">💙</span> <strong>Medical</strong> Services
+      </div>
+      <nav>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="products.html" class="active">Products</a></li>
+          <li><a href="cart.html">Cart</a></li>
+          <a href="login.html" id="authButton">Login</a>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="product-details">
+    <img src="..\Images\Defibrillator.png" alt="Defibrillator" class="product-img"
+      onerror="this.src='https://via.placeholder.com/300x300/e3f2fd/2196f3?text=⚡'" />
+    <div class="info">
+      <h1>Defibrillator</h1>
+      <p class="description">
+        Professional-grade defibrillator for emergency situations. Easy to use, compact, and reliable.
+      </p>
+      <ul class="features">
+        <li>Automated external defibrillator (AED)</li>
+        <li>Battery life up to 5 years</li>
+        <li>Voice and visual prompts</li>
+        <li>Lightweight and portable</li>
+      </ul>
+      <p class="price">$450.00</p>
+      <p class="stock">In Stock</p>
+      <p class="warranty">Warranty: 2 years</p>
+      <div class="buttons">
+     
+<button class="add-to-cart"
+        onclick="addItemToCart(4, 'Defibrillator', 500)">
+  Add to Cart
+</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-content">
+      <p>&copy; 2026 Medical Services. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#">Facebook</a> | <a href="#">Twitter</a> |
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+   <script src="../JavaScript/cart_checkout.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Services - Products</title>
+    <link rel="stylesheet" href="..\CSS\home.css" />
+    <link rel="stylesheet" href="..\CSS\Product.css" />
+</head>
+
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <span>💙</span> <strong>Medical</strong> Services
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="products.html" class="active">Products</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <a href="login.html" id="authButton">Login</a>
+                </ul>
+            </nav>
+            <div class="nav-right">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search" id="searchInput">
+                    <button>🔍</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- <div class="sub-nav">
+    <ul>
+        <li><a href="#">🏠 Name</a></li>
+        <li><a href="#">🛒 Medicets</a></li>
+        <li><a href="#">📋 Cart</a></li>
+    </ul>
+</div> -->
+
+    <div class="page-wrapper">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="filter-box">
+                <h3>Filter by Category</h3>
+
+                <div class="category-tabs">
+                    <button class="cat-tab active" onclick="filterCategory('all', this)">All</button>
+                    <button class="cat-tab" onclick="filterCategory('medications', this)">Medications</button>
+                </div>
+
+                <label class="filter-check">
+                    <input type="checkbox" onchange="filterCheck(this, 'equipment')"> Medical Equipment
+                </label>
+                <label class="filter-check">
+                    <input type="checkbox" onchange="filterCheck(this, 'price')"> Price Remse
+                </label>
+
+                <hr class="divider">
+
+                <div class="price-label">Price: $<span id="priceVal">13,000</span></div>
+                <input type="range" min="0" max="1000" value="700" id="priceRange" oninput="updatePrice(this.value)">
+
+                <button class="apply-btn" onclick="applyFilters()">Apply</button>
+            </div>
+        </aside>
+
+        <!-- PRODUCTS -->
+        <section class="products-section">
+            <h2 class="section-heading">Filter by Category</h2>
+
+            <div class="product-grid" id="productGrid">
+
+                <div class="product-card" data-category="equipment" data-price="15"><a href="digital_tempreture.html">
+                        <img src="..\Images\digital_tempreture.png" alt="Digital Thermometer"
+                            onerror="this.src='https://via.placeholder.com/200x160/e3f2fd/2196f3?text=🌡️'">
+                        <h3>Digital Thermometer</h3>
+                        <div class="price-row">
+                            <span class="price">$15.00</span>
+                            <button class="add-btn" onclick="addToCart('Digital Thermometer')">Add to Cart</button>
+                        </div>
+                    </a> </div>
+
+                <div class="product-card" data-category="equipment" data-price="45"><a href="BloodPressure.html">
+                        <img src="..\Images\Blood Pressure Monitor.png" alt="Blood Pressure Monitor"
+                            onerror="this.src='https://via.placeholder.com/200x160/e3f2fd/2196f3?text=💊'">
+                        <h3>Blood Pressure Monitor</h3>
+                        <div class="price-row">
+                            <span class="price">$45.00</span>
+                            <button class="add-btn" onclick="addToCart('Blood Pressure Monitor')">Add to Cart</button>
+                        </div>
+                    </a> </div>
+
+                <div class="product-card" data-category="equipment" data-price="180"><a href="OxygenCylinder.html">
+                        <img src="..\Images\Oxygen Cylinder.png" alt="Oxygen Cylinder"
+                            onerror="this.src='https://via.placeholder.com/200x160/e3f2fd/2196f3?text=🧪'">
+                        <h3>Oxygen Cylinder</h3>
+                        <div class="price-row">
+                            <span class="price">$180.00</span>
+                            <button class="add-btn" onclick="addToCart('Oxygen Cylinder')">Add to Cart</button>
+                        </div>
+                    </a></div>
+
+                <div class="product-card" data-category="equipment" data-price="299"><a href="PortableECGMachine.html">
+                        <img src="..\Images\Portable ECG Machine.png" alt="Portable ECG Machine"
+                            onerror="this.src='https://via.placeholder.com/200x160/e3f2fd/2196f3?text=📟'">
+                        <h3>Portable ECG Machine</h3>
+                        <div class="price-row">
+                            <span class="price">$299.00</span>
+                            <button class="add-btn" onclick="addToCart('Portable ECG Machine')">Add to Cart</button>
+                        </div>
+                    </a> </div>
+
+                <div class="product-card" data-category="equipment" data-price="359"><a href="delifer.html">
+                        <img src="..\Images\delifer.png" alt="ECG Machine 2"
+                            onerror="this.src='https://via.placeholder.com/200x160/e3f2fd/2196f3?text=🏥'">
+                        <h3>delifer</h3>
+                        <div class="price-row">
+                            <span class="price">$359.00</span>
+                            <button class="add-btn" onclick="addToCart('Portable ECG Machine 2')">Add to Cart</button>
+                        </div>
+                    </a> </div>
+
+                <div class="product-card" data-category="equipment" data-price="450"><a href="Defibrillator.html">
+                        <img src="..\Images\Defibrillator.png" alt="Defibrillator"
+                            onerror="this.src='https://via.placeholder.com/200x160/e3f2fd/2196f3?text=⚡'">
+                        <h3>Defibrillator</h3>
+                        <div class="price-row">
+                            <span class="price">$450.00</span>
+                            <button class="add-btn" onclick="addToCart('Defibrillator')">Add to Cart</button>
+                        </div>
+                    </a> </div>
+
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 Medical Services. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#">Facebook</a> | <a href="#">Twitter</a> |
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+    <!-- <footer>
+    <p>&copy; 2026 Medical Services. All rights reserved. &nbsp;|&nbsp;
+        <a href="#">Facebook</a> | <a href="#">Twitter</a> | <a href="#">LinkedIn</a>
+    </p>
+</footer> -->
+
+    <div class="toast" id="toast"></div>
+
+    <script src="..\JavaScript\Product.js"></script>
+
+</body>
+
+</html>

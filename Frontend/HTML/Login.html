@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login</title>
+    <link rel="stylesheet" href="..\CSS\home.css" />
+    <link rel="stylesheet" href="..\CSS\login_signup.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="icon">💙</span> <strong>Medical</strong> Services
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="products.html" class="active">Products</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <a href="login.html" id="authButton">Login</a>
+                </ul>
+            </nav>
+    </header>
+
+
+    <section class="auth-container">
+
+        <div class="auth-box">
+
+            <h2>Login</h2>
+
+            <form id="loginForm">
+
+                <input type="email" placeholder="Email Address" id="loginEmail">
+
+                <input type="password" placeholder="Password" id="loginPassword">
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p>
+                Don't have an account ?
+                <a href="signup.html">Sign Up</a>
+            </p>
+
+        </div>
+
+    </section>
+
+    <script src="..\JavaScript\login_signup.js"></script>
+
+</body>
+
+</html>
