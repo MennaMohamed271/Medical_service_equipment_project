@@ -1,6 +1,6 @@
 /* SIGN UP */
 
-let signupForm = document.getElementById("signupForm")
+/*let signupForm = document.getElementById("signupForm")
 
 if (signupForm) {
 
@@ -50,7 +50,7 @@ window.location.href = "login.html"
 
 
 /* LOGIN */
-
+/*
 let loginForm = document.getElementById("loginForm")
 
 if(loginForm){
@@ -88,12 +88,12 @@ alert("Invalid Email or Password")
 
 })
 
-}
+}*/
 
 
 
 /* AUTO FILL EMAIL */
-
+/*
 window.onload = function(){
 
 let storedUser = JSON.parse(localStorage.getItem("user"))
@@ -112,7 +112,7 @@ emailField.value = storedUser.email
 
 }
 /* CHANGE LOGIN TO LOGOUT */
-
+/*
 let authButton = document.getElementById("authButton")
 
 if(authButton){
@@ -136,4 +136,98 @@ window.location.href = "login.html"
 
 }
 
+}*/
+
+
+const BASE_URL = "http://127.0.0.1:8000/api/accounts";
+
+/* ================= SIGNUP ================= */
+let signupForm = document.getElementById("signupForm");
+
+if (signupForm) {
+    signupForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        let username = document.getElementById("username").value;
+        let email = document.getElementById("email").value;
+        let password = document.getElementById("password").value;
+        let confirmPassword = document.getElementById("confirmPassword").value;
+
+        let res = await fetch(`${BASE_URL}/register/`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                username,
+                email,
+                password,
+                confirm_password: confirmPassword
+            })
+        });
+
+        let data = await res.json();
+
+        if (res.ok) {
+            alert("Account created successfully");
+            window.location.href = "login.html";
+        } else {
+            alert(JSON.stringify(data));
+        }
+    });
+}
+
+
+/* ================= LOGIN ================= */
+let loginForm = document.getElementById("loginForm");
+
+if (loginForm) {
+    loginForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        let email = document.getElementById("loginEmail").value;
+        let password = document.getElementById("loginPassword").value;
+
+        let res = await fetch(`${BASE_URL}/login/`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email,
+                password
+            })
+        });
+
+        let data = await res.json();
+
+        if (res.ok) {
+            alert("Login successful");
+
+            localStorage.setItem("loggedIn", "true");
+
+            window.location.href = "home.html";
+        } else {
+            alert("Invalid email or password");
+        }
+    });
+}
+
+
+/* ================= LOGOUT ================= */
+let authButton = document.getElementById("authButton");
+
+if (authButton) {
+    let loggedIn = localStorage.getItem("loggedIn");
+
+    if (loggedIn === "true") {
+        authButton.textContent = "Logout";
+        authButton.href = "#";
+
+        authButton.addEventListener("click", function () {
+            localStorage.removeItem("loggedIn");
+            alert("Logged out");
+            window.location.href = "login.html";
+        });
+    }
 }
