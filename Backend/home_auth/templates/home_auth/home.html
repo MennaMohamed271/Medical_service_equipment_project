@@ -1,0 +1,115 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medical Services</title>
+    <link rel="stylesheet" href="{% static 'home_auth/css/home.css' %}" />
+</head>
+
+<body>
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="icon">💙</span> <strong>Medical</strong> Services
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="{% url 'home' %}" class="active">Home</a></li>
+                    <li><a href="/productlist/">Products</a></li>
+                    <li><a href="/cart/">Cart</a></li>
+
+                    {% if user.is_authenticated %}
+                    <span class="user-welcome" style="color: #fff; margin-right: 10px;">Welcome, {{ user.username
+                        }}</span>
+                    <a href="{% url 'logout' %}" id="authButton">Logout</a>
+                    {% else %}
+                    <a href="{% url 'login' %}" id="authButton">Login</a>
+                    {% endif %}
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    {% if messages %}
+    <div class="messages-container" style="padding: 10px; text-align: center;">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}"
+            style="padding: 10px; margin-bottom: 5px; background-color: #d4edda; color: #155724; border-radius: 5px;">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Top Quality<br />Medical Equipment</h1>
+            <p>Equip Your Healthcare Needs</p>
+            <button class="shop-now"><a href="/productlist/">Shop Now</a> <span></span></button>
+        </div>
+    </section>
+
+    <section class="products">
+        <div class="container">
+            <h2 class="section-title"><span>Featured Products</span></h2>
+            <div class="product-grid">
+
+                {% for product in products %}
+                <div class="product-card">
+                    <a href="/products/{{ product.id }}/">
+                        {% if product.image_url %}
+                        <img src="{{ product.image_url }}" alt="{{ product.name }}" />
+                        {% else %}
+                        <img src="{% static 'home_auth/images/default.png' %}" alt="No Image" />
+                        {% endif %}
+                        <h3>{{ product.name }}</h3>
+                        <div class="price-action">
+                            <span class="price">${{ product.price }}</span>
+                            <button class="add-btn">Add To Cart</button>
+                        </div>
+                    </a>
+                </div>
+                {% empty %}
+                <div class="product-card">
+                    <a href="digital_tempreture.html">
+                        <img src="{% static 'home_auth/images/digital_tempreture.png' %}" alt="Thermometer" />
+                        <h3>Digital Thermometer</h3>
+                        <div class="price-action">
+                            <span class="price">$15.00</span>
+                            <button class="add-btn">Add To Cart</button>
+                        </div>
+                    </a>
+                </div>
+                <div class="product-card">
+                    <a href="BloodPressure.html">
+                        <img src="{% static 'home_auth/images/Blood Pressure Monitor.png' %}" alt="Monitor" />
+                        <h3>Blood Pressure Monitor</h3>
+                        <div class="price-action">
+                            <span class="price">$45.00</span>
+                            <button class="add-btn">Add To Cart</button>
+                        </div>
+                    </a>
+                </div>
+                {% endfor %}
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 Medical Services. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#">Facebook</a> | <a href="#">Twitter</a> |
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+    <script src="{% static 'home_auth/js/home.js' %}"></script>
+</body>
+
+</html>

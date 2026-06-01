@@ -1,0 +1,313 @@
+/* ===== 1. الإعدادات العامة للموقع ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+body {
+    background-color: #f8f9fc;
+    color: #1a2b3c;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== 2. الهيدر والقائمة العلوية (Header & Navigation) ===== */
+header {
+    background-color: white;
+    padding: 15px 0;
+    border-bottom: 1px solid #e9edf4;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1a2b3c;
+    letter-spacing: -0.5px;
+}
+
+.logo strong {
+    font-weight: 700;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #4a5a6e;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.2s;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    color: #0d6efd;
+}
+
+#authButton {
+    text-decoration: none;
+    color: #4a5a6e;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: color 0.2s;
+}
+
+#authButton:hover {
+    color: #0d6efd;
+}
+
+/* ===== 3. شريط البحث (Search Bar) ===== */
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: #f1f4f9;
+    border-radius: 30px;
+    padding: 5px 5px 5px 20px;
+    border: 1px solid #e0e5ed;
+}
+
+.search-bar input {
+    border: none;
+    background: transparent;
+    padding: 8px 0;
+    font-size: 0.95rem;
+    outline: none;
+    width: 200px;
+    color: #2c3e50;
+}
+
+.search-bar input::placeholder {
+    color: #8a9bb5;
+}
+
+.search-bar button {
+    background-color: #0d6efd;
+    border: none;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: white;
+    font-size: 1.1rem;
+    transition: background-color 0.2s;
+}
+
+.search-bar button:hover {
+    background-color: #0b5ed7;
+}
+
+/* ===== 4. سكشن البانر الرئيسي (Hero Section) ===== */
+.hero {
+    /* تم تعديل المسار باستخدام المائل الأمامي ليتوافق مع نظام الستاتيك */
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('../images/banner.png') center/cover no-repeat;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.hero-content {
+    width: 85%;
+    margin: auto;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+}
+
+.shop-now {
+    padding: 12px 30px;
+    background: #fff;
+    color: #0d6efd;
+    border: none;
+    border-radius: 40px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.shop-now:hover {
+    background-color: #f8f9fc;
+    transform: translateY(-2px);
+}
+
+/* ===== 5. سكشن المنتجات (Products Section) ===== */
+.products {
+    padding: 50px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #1e2f40;
+    position: relative;
+}
+
+.section-title::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    background: #e0e5ed;
+    top: 50%;
+    left: 0;
+    z-index: 1;
+}
+
+.section-title span {
+    background: #f8f9fc;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+/* ===== 6. كارت المنتج (Product Card) ===== */
+.product-card {
+    background-color: white;
+    border-radius: 20px;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+    border: 1px solid #edf2f9;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+    border-color: #d9e2f0;
+}
+
+.product-card img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain; 
+    margin-bottom: 15px;
+    background-color: #f4f9ff; 
+    border-radius: 50%; 
+    padding: 15px;
+    transition: transform 0.3s;
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+.product-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #1e2f40;
+}
+
+/* ===== 7. السعر وزر الإضافة (Price & Action) ===== */
+.price-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1e2f40;
+}
+
+.add-btn {
+    background-color: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 40px;
+    padding: 8px 18px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    white-space: nowrap;
+}
+
+.add-btn:hover {
+    background-color: #0b5ed7;
+}
+
+.add-btn:active {
+    transform: scale(0.95);
+    background-color: #0a58ca;
+}
+
+#cart-link {
+    transition: all 0.3s ease;
+}
+
+/* ===== 8. الفوتر (Footer) ===== */
+footer {
+    background-color: #1a2b3c;
+    padding: 30px 0;
+    margin-top: 50px;
+    text-align: center;
+    color: #f0f0f0;
+    font-size: 0.95rem;
+}
+
+.footer-content p {
+    margin-bottom: 10px;
+}
+
+.social-links a {
+    color: #0d6efd;
+    text-decoration: none;
+    margin: 0 8px;
+    transition: color 0.2s;
+}
+
+.social-links a:hover {
+    color: #fff;
+}

@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Up</title>
+
+<link rel="stylesheet" href="{% static 'home_auth/css/home.css' %}">
+<link rel="stylesheet" href="{% static 'home_auth/css/signup.css' %}">
+</head>
+
+<body>
+
+<header>
+<div class="container nav-container">
+  <div class="logo">💙 Medical Services</div>
+</div>
+</header>
+
+<section class="auth-container">
+<div class="auth-box">
+
+<h2>Sign Up</h2>
+
+{% if messages %}
+    <div class="messages" style="margin-bottom: 15px; color: #721c24; background-color: #f8d7da; padding: 10px; border-radius: 5px; text-align: center; font-size: 14px;">
+        {% for message in messages %}
+            {{ message }}
+        {% endfor %}
+    </div>
+{% endif %}
+
+<form id="signupForm" method="POST" action="{% url 'signup' %}">
+    {% csrf_token %}
+
+    <input type="text" name="username" id="username" placeholder="Username" required>
+    <input type="email" name="email" id="email" placeholder="Email" required>
+    <input type="password" name="password" id="password" placeholder="Password" required>
+    <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+    <button type="submit">Sign Up</button>
+
+</form>
+
+<p>Already have account? <a href="{% url 'login' %}">Login</a></p>
+
+</div>
+</section>
+
+<script src="{% static 'home_auth/js/home.js' %}"></script>
+
+</body>
+</html>
